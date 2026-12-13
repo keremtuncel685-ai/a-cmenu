@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>Arts & Crafts | Menü Rehberi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Arts & Crafts ana sayfa">
+      <span class="brand-mark">A<span>&</span>C</span>
+      <span class="brand-name">ARTS & CRAFTS<small>KITCHEN · BAR</small></span>
+    </a>
+    <span class="topbar-note"><button
+  id="theme-toggle"
+  class="theme-toggle"
+  type="button"
+  aria-label="Koyu temaya geç"
+  aria-pressed="false"
+>
+  <span id="theme-icon" aria-hidden="true">☾</span>
+  <span id="theme-label">Koyu tema</span>
+</button>MENÜ REHBERİ</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">MASA REHBERİ</p>
+      <h1>Menüyü keşfedin<span>.</span></h1>
+      <p class="intro">
+        Yemeklerimizi ve şaraplarımızın üzüm çeşitlerini keşfedin.
+      </p>
+
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input
+          id="search"
+          type="search"
+          placeholder="Şarap, üzüm, yemek veya yöre ara..."
+          aria-label="Menüde ara"
+        >
+      </label>
+    </section>
+
+    <nav class="tabs" aria-label="Menü kategorileri">
+      <button class="tab active" type="button" data-section="wines">
+        Şaraplar <span id="wine-count">0</span>
+      </button>
+      <button class="tab" type="button" data-section="food">
+        Yemekler <span id="food-count">0</span>
+      </button>
+    </nav>
+
+    <section id="wine-tools" class="management-bar">
+      <div id="filters" class="filters" aria-label="Şarap türleri"></div>
+      <button id="show-wine-form" class="primary-button" type="button">
+        <span aria-hidden="true">＋</span> Şarap ekle
+      </button>
+    </section>
+
+    <section id="food-tools" class="management-bar" hidden>
+      <div class="section-hint">Yemek menüsü</div>
+      <button id="show-food-form" class="primary-button" type="button">
+        <span aria-hidden="true">＋</span> Yemek ekle
+      </button>
+    </section>
+
+    <section class="results-head">
+      <div>
+        <p class="eyebrow" id="section-eyebrow">ŞARAP REHBERİ</p>
+        <h2 id="section-title">Şaraplar</h2>
+      </div>
+      <span id="result-count" class="result-count"></span>
+    </section>
+
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>Aramanızla eşleşen kayıt bulamadık.</p>
+  </main>
+
+  <dialog id="wine-dialog" class="form-dialog">
+    <form id="wine-form" class="entry-form">
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow">ŞARAP BİLGİSİ</p>
+          <h2 id="wine-form-title">Yeni şarap ekle</h2>
+        </div>
+        <button id="close-wine-form" class="close-button" type="button" aria-label="Kapat">×</button>
+      </div>
+
+      <label>
+        Şarap adı
+        <input name="name" placeholder="Şarap adı" required>
+      </label>
+
+      <label>
+        Kategori
+        <select name="type" required>
+          <option value="">Kategori seç</option>
+          <option value="Kırmızı">Kırmızı</option>
+          <option value="Beyaz">Beyaz</option>
+          <option value="Roze">Roze</option>
+          <option value="Köpüklü">Köpüklü</option>
+          <option value="Şampanya">Şampanya</option>
+        </select>
+      </label>
+
+      <label>
+        Üretici
+        <input name="producer" placeholder="Üretici">
+      </label>
+
+      <label>
+        Yöre / Bölge
+        <input name="region" placeholder="Ör. Bozcaada">
+      </label>
+
+      <label class="form-wide">
+        Üzüm çeşitleri
+        <input name="grapes" placeholder="Üzümleri virgülle ayır">
+      </label>
+
+      <label class="form-wide">
+        Sunum bilgisi
+        <input name="serving" placeholder="Ör. Kadehte">
+      </label>
+
+      <label class="form-wide">
+        Şarap anlatımı
+        <textarea name="description" rows="4" placeholder="Misafire anlatmak için kısa bilgi"></textarea>
+      </label>
+
+      <div class="form-actions form-wide">
+        <button id="cancel-wine-form" class="secondary-button" type="button">Vazgeç</button>
+        <button class="primary-button" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="food-dialog" class="form-dialog">
+    <form id="food-form" class="entry-form">
+      <div class="form-heading">
+        <div>
+          <p class="eyebrow">YEMEK BİLGİSİ</p>
+          <h2 id="food-form-title">Yeni yemek ekle</h2>
+        </div>
+        <button id="close-food-form" class="close-button" type="button" aria-label="Kapat">×</button>
+      </div>
+
+      <label class="form-wide">
+        Yemek adı
+        <input name="name" placeholder="Yemek adı" required>
+      </label>
+
+      <label class="form-wide">
+        Kategori
+        <select name="category" required>
+          <option value="">Kategori seç</option>
+          <option>Başlangıç</option>
+          <option>Atıştırmalık</option>
+          <option>Salata</option>
+          <option>Ara sıcak</option>
+          <option>Ana yemek</option>
+          <option>Mangal</option>
+          <option>Yan lezzet</option>
+          <option>Sos</option>
+          <option>Tatlı</option>
+          <option>Ev yapımı dondurma</option>
+        </select>
+      </label>
+
+      <label class="form-wide">
+        İçindekiler
+        <textarea name="ingredients" rows="3" placeholder="Yemeğin içerikleri"></textarea>
+      </label>
+
+      <label class="form-wide">
+        Yemek anlatımı
+        <textarea name="description" rows="4" placeholder="Misafire anlatmak için kısa bilgi"></textarea>
+      </label>
+
+      <div class="form-actions form-wide">
+        <button id="cancel-food-form" class="secondary-button" type="button">Vazgeç</button>
+        <button class="primary-button" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <span class="footer-mark">A&C</span>
+    <span>Güzel yemek, güzel sohbet.</span>
+    <span class="footer-note">Arts & Crafts Kitchen · Bar</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
